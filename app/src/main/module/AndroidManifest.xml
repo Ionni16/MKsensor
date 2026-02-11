@@ -1,0 +1,107 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- SDCard中创建与删除文件权限 -->
+    <uses-permission
+        android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"
+        tools:ignore="ProtectedPermissions" />
+    <!-- 向SDCard写入数据权限 -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <!--12新权限 -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- 按时required为true时，则应用只能在支持BLE的Android设备上安装运行；required为false时，Android设备均可正常安装运行 -->
+    <uses-feature
+        android:name="android.hardware.bluetooth_le"
+        android:required="true" />
+
+    <application android:allowBackup="true">
+        <activity
+            android:name="com.moko.bxp.s.activity.BXPSMainActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+
+        <activity
+            android:name="com.moko.bxp.s.activity.AboutActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+
+        <activity
+            android:name="com.moko.bxp.s.activity.DeviceInfoActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name="com.moko.bxp.s.activity.AccDataActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name="com.moko.bxp.s.activity.QuickSwitchActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+
+        <activity
+            android:name="com.moko.bxp.s.activity.RemoteReminderActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.moko.bxp.s.activity.SensorConfigActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.moko.bxp.s.activity.HallSensorConfigActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.moko.bxp.s.activity.THDataActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name="com.moko.bxp.s.activity.ExportTHDataActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SENDTO" />
+                <data android:scheme="mailto" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.moko.bxp.s.activity.TriggerStep2Activity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name="com.moko.bxp.s.activity.TriggerStep1Activity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name="com.moko.bxp.s.activity.TriggerStep3Activity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name="com.moko.bxp.s.activity.DeviceTypeSelectActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name="com.moko.bxp.s.activity.SlotDataActivity"
+            android:screenOrientation="portrait" />
+
+        <activity android:name=".activity.DfuActivity"
+            android:screenOrientation="portrait"/>
+    </application>
+
+</manifest>
